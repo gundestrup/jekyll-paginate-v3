@@ -30,4 +30,3 @@ agents.md
 # Gem
 pkg
 *.gem
-Gemfile.lock

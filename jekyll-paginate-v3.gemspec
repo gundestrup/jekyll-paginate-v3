@@ -42,6 +42,9 @@ Gem::Specification.new do |spec|
 	spec.add_dependency 'jekyll', '>= 3.9.0', '< 5.0'
 
 	spec.add_development_dependency 'jekyll-test-harness', '= 0.1.0.alpha'
+	# jekyll-test-harness allows addressable ~> 2.4; floor it above the
+	# pct-encoded NUL host-truncation advisory (bundler-audit).
+	spec.add_development_dependency 'addressable', '>= 2.10'
 	# Liquid requires bigdecimal, which is a bundled (not default) gem since Ruby 3.4.
 	spec.add_development_dependency 'bigdecimal', '~> 4.1'
 	# Jekyll 3.x requires csv/base64 but does not declare them, and both left the
