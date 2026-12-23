@@ -51,13 +51,22 @@ jobs:
         # Jekyll 3.8.x cannot be tested: it requires kramdown ~> 1.14,
         # which conflicts with kramdown-parser-gfm (~> 2.0).
         jekyll-version: ['~> 3.9.0', '~> 4.0']
-    env:
-      JEKYLL_VERSION: ${{ matrix.jekyll-version }}
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
+
+      # The committed Gemfile.lock pins Jekyll 4.x, and setup-ruby installs in
+      # frozen mode whenever a lockfile exists. The 3.9 leg changes the Gemfile
+      # through JEKYLL_VERSION, so it has to resolve without the lockfile.
+      - name: Resolve gems for Jekyll 3.9
+        if: matrix.jekyll-version == '~> 3.9.0'
+        env:
+          MATRIX_JEKYLL_VERSION: ${{ matrix.jekyll-version }}
+        run: |
+          rm Gemfile.lock
+          echo "JEKYLL_VERSION=$MATRIX_JEKYLL_VERSION" >> "$GITHUB_ENV"
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@be3c7df29b3349ec6bcfc6b4792f1cf9f5237d18 # v1.343.0
