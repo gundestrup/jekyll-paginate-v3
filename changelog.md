@@ -7,6 +7,14 @@
 
 - Development Ruby pin bumped to 3.4.13 (CVE-2026-132825);
   `ruby/setup-ruby` bumped to v1.343.0.
+- Development dependency `rdoc` bumped to 8.2.0 (GHSA-f2h7-gh53-jh39,
+  GHSA-r7hm-9qmr-qfh4).
+
+### Fixed
+
+- CI: the Jekyll 4 leg now runs against the committed `Gemfile.lock`, and the
+  Jekyll 3.9 leg resolves its own gems. Both legs failed at install once the
+  lockfile was tracked, because `JEKYLL_VERSION` conflicted with frozen mode.
 
 ## 0.2.2.alpha
 
